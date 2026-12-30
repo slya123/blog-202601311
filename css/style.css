@@ -1,0 +1,247 @@
+/* ========== 全局与配色 ========== */
+    * { box-sizing: border-box; }
+    :root {
+      --accent: #4f7cff;
+      --accent-dark: #3457cc;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --bg: #f4f7ff;
+      --card: #ffffff;
+      --border: #e6ebf5;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.7;
+    }
+
+    /* ========== 顶部个人名片 ========== */
+    .hero {
+      background: linear-gradient(135deg, #4f7cff 0%, #8b5cf6 100%);
+      color: #fff;
+      padding: 64px 20px 56px;
+    }
+    .hero-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      gap: 32px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .avatar {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      background: rgba(255, 255,255,.2);
+      border: 4px solid rgba(255,255,255,.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 44px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      flex-shrink: 0;
+      box-shadow: 0 12px 32px rgba(0,0,0,.18);
+    }
+    .hero-text { flex: 1; min-width: 240px; }
+    .eyebrow {
+      margin: 0 0 6px;
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      opacity: .85;
+    }
+    .hero h1 { margin: 0; font-size: 40px; line-height: 1.2; }
+    .school { margin: 8px 0 2px; font-size: 16px; opacity: .95; }
+    .tagline { margin: 0 0 14px; font-size: 16px; opacity: .95; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.2);
+      border: 1px solid rgba(255,255,255,.35);
+      font-size: 13px;
+    }
+
+    /* ========== 内容区 ========== */
+    .container { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+    .section { padding: 48px 0 8px; }
+    .section h2 {
+      margin: 0 0 20px;
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section h2::before {
+      content: "";
+      width: 6px;
+      height: 22px;
+      border-radius: 3px;
+      background: var(--accent);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 4px 16px rgba(31, 41, 55, .04);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 26px rgba(31, 41, 55, .10);
+    }
+    .card h3 { margin: 0 0 6px; font-size: 17px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .about-text {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 4px 16px rgba(31, 41, 55, .04);
+    }
+    .about-text p { margin: 0; }
+
+    /* 卡片网格：移动端自动堆叠成一列 */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    /* ========== 留言区 ========== */
+    .message-form {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+    .message-form label {
+      display: block;
+      font-size: 14px;
+      margin: 0 0 6px;
+      color: var(--muted);
+    }
+    .message-form input,
+    .message-form textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font: inherit;
+      font-size: 14px;
+      color: var(--text);
+      background: #fbfcff;
+      outline: none;
+      transition: border-color .2s ease;
+    }
+    .message-form input:focus,
+    .message-form textarea:focus { border-color: var(--accent); }
+    .message-form textarea { resize: vertical; min-height: 84px; }
+    .field { margin-bottom: 14px; }
+    .notice { color: #dc2626; font-size: 13px; margin: 0 0 10px; }
+    .btn {
+      border: none;
+      cursor: pointer;
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background .2s ease;
+    }
+    .btn:hover { background: var(--accent-dark); }
+
+    .message-list { display: grid; gap: 12px; }
+    .message-item { padding: 16px 18px; }
+    .message-item header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+    .message-item .name { font-weight: 600; font-size: 14px; }
+    .message-item .time { font-size: 12px; color: var(--muted); }
+    .message-item .content { margin: 0; font-size: 14px; color: #374151; }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px 48px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* ========== 移动端适配 ========== */
+    @media (max-width: 640px) {
+      .hero { padding: 44px 20px 40px; }
+      .hero-inner { gap: 20px; }
+      .avatar { width: 96px; height: 96px; font-size: 32px; }
+      .hero h1 { font-size: 30px; }
+      .section { padding: 36px 0 8px; }
+      .section h2 { font-size: 21px; }
+    }
+
+/* ========== 样式增强：背景装饰、悬浮反馈与可访问性 ========== */
+body {
+  background:
+    radial-gradient(circle at 12% 0%, rgba(79, 124, 255, .08), transparent 32rem),
+    var(--bg);
+}
+::selection { background: rgba(79, 124, 255, .22); }
+
+.hero { position: relative; overflow: hidden; }
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .12);
+  pointer-events: none;
+}
+.hero::before { width: 360px; height: 360px; top: -170px; right: -120px; }
+.hero::after { width: 220px; height: 220px; bottom: -120px; left: -80px; }
+.hero-inner { position: relative; z-index: 1; }
+
+.avatar {
+  object-fit: cover;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.avatar:hover {
+  transform: scale(1.03) rotate(-1deg);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, .24);
+}
+.chip { transition: background .2s ease, transform .2s ease; }
+.chip:hover { background: rgba(255, 255, 255, .3); transform: translateY(-1px); }
+
+.message-item { position: relative; overflow: hidden; }
+.message-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--accent), #a78bfa);
+}
+
+.btn:focus-visible,
+.message-form input:focus-visible,
+.message-form textarea:focus-visible {
+  outline: 3px solid rgba(79, 124, 255, .35);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
