@@ -236,6 +236,79 @@ body {
   outline-offset: 2px;
 }
 
+/* ========== 课程学习板块 ========== */
+.course-board {
+  background: linear-gradient(135deg, rgba(79, 124, 255, .08), rgba(139, 92, 246, .06));
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 22px;
+}
+.course-board-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.course-board-head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.course-count {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(79, 124, 255, .12);
+  color: var(--accent-dark);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.course-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.course-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.course-head h3 { margin: 0; }
+.course-tag {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(79, 124, 255, .10);
+  color: var(--accent-dark);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.course-progress { margin-top: auto; }
+.course-progress-top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.progress-track {
+  height: 8px;
+  border-radius: 999px;
+  background: #e8edfb;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent), #a78bfa);
+  transition: width .6s ease;
+}
+@media (max-width: 640px) {
+  .course-board { padding: 16px; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
