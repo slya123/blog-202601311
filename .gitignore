@@ -1,0 +1,11 @@
+# 操作系统缓存
+Thumbs.db
+.DS_Store
+# 编辑器 / IDE 配置
+.vscode/
+.idea/
+# 日志文件
+*.log
+# 若用到 npm / Vite（本任务推荐 CDN 单文件，一般用不到，加上无妨）
+node_modules/
+dist/

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>liwei 的个人博客</title>
+
+  <!-- 通过 CDN 引入 Vue3 浏览器全局构建，不需要 npm / Vite，双击即可打开（需联网加载 CDN） -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+  <style>
+    /* ========== 全局与配色 ========== */
+    * { box-sizing: border-box; }
+    :root {
+      --accent: #4f7cff;
+      --accent-dark: #3457cc;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --bg: #f4f7ff;
+      --card: #ffffff;
+      --border: #e6ebf5;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.7;
+    }
+
+    /* ========== 顶部个人名片 ========== */
+    .hero {
+      background: linear-gradient(135deg, #4f7cff 0%, #8b5cf6 100%);
+      color: #fff;
+      padding: 64px 20px 56px;
+    }
+    .hero-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      gap: 32px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .avatar {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      background: rgba(255, 255,255,.2);
+      border: 4px solid rgba(255,255,255,.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 44px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      flex-shrink: 0;
+      box-shadow: 0 12px 32px rgba(0,0,0,.18);
+    }
+    .hero-text { flex: 1; min-width: 240px; }
+    .eyebrow {
+      margin: 0 0 6px;
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      opacity: .85;
+    }
+    .hero h1 { margin: 0; font-size: 40px; line-height: 1.2; }
+    .school { margin: 8px 0 2px; font-size: 16px; opacity: .95; }
+    .tagline { margin: 0 0 14px; font-size: 16px; opacity: .95; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.2);
+      border: 1px solid rgba(255,255,255,.35);
+      font-size: 13px;
+    }
+
+    /* ========== 内容区 ========== */
+    .container { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+    .section { padding: 48px 0 8px; }
+    .section h2 {
+      margin: 0 0 20px;
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section h2::before {
+      content: "";
+      width: 6px;
+      height: 22px;
+      border-radius: 3px;
+      background: var(--accent);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 4px 16px rgba(31, 41, 55, .04);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 26px rgba(31, 41, 55, .10);
+    }
+    .card h3 { margin: 0 0 6px; font-size: 17px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .about-text {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 4px 16px rgba(31, 41, 55, .04);
+    }
+    .about-text p { margin: 0; }
+
+    /* 卡片网格：移动端自动堆叠成一列 */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    /* ========== 留言区 ========== */
+    .message-form {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+    .message-form label {
+      display: block;
+      font-size: 14px;
+      margin: 0 0 6px;
+      color: var(--muted);
+    }
+    .message-form input,
+    .message-form textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font: inherit;
+      font-size: 14px;
+      color: var(--text);
+      background: #fbfcff;
+      outline: none;
+      transition: border-color .2s ease;
+    }
+    .message-form input:focus,
+    .message-form textarea:focus { border-color: var(--accent); }
+    .message-form textarea { resize: vertical; min-height: 84px; }
+    .field { margin-bottom: 14px; }
+    .notice { color: #dc2626; font-size: 13px; margin: 0 0 10px; }
+    .btn {
+      border: none;
+      cursor: pointer;
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background .2s ease;
+    }
+    .btn:hover { background: var(--accent-dark); }
+
+    .message-list { display: grid; gap: 12px; }
+    .message-item { padding: 16px 18px; }
+    .message-item header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+    .message-item .name { font-weight: 600; font-size: 14px; }
+    .message-item .time { font-size: 12px; color: var(--muted); }
+    .message-item .content { margin: 0; font-size: 14px; color: #374151; }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px 48px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* ========== 移动端适配 ========== */
+    @media (max-width: 640px) {
+      .hero { padding: 44px 20px 40px; }
+      .hero-inner { gap: 20px; }
+      .avatar { width: 96px; height: 96px; font-size: 32px; }
+      .hero h1 { font-size: 30px; }
+      .section { padding: 36px 0 8px; }
+      .section h2 { font-size: 21px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="app">
+    <!-- 顶部个人名片：头像 / 姓名 / 专业班级 / 一句话介绍 -->
+    <header class="hero">
+      <div class="hero-inner">
+        <!-- 头像占位：以后可换成 <img class="avatar" src="images/avatar.jpg" alt="我的照片"> -->
+        <div class="avatar" aria-label="头像占位">LW</div>
+        <div class="hero-text">
+          <p class="eyebrow">Personal Blog</p>
+          <h1>{{ profile.name }}</h1>
+          <p class="school">{{ profile.school }}</p>
+          <p class="tagline">{{ profile.tagline }}</p>
+          <div class="chips">
+            <span class="chip" v-for="chip in profile.chips" :key="chip">{{ chip }}</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- 自我介绍 -->
+      <section class="section" id="about">
+        <h2>关于我</h2>
+        <div class="about-text">
+          <p>{{ profile.intro }}</p>
+        </div>
+      </section>
+
+      <!-- 我的课程 -->
+      <section class="section" id="courses">
+        <h2>我的课程</h2>
+        <div class="grid">
+          <article class="card" v-for="course in courses" :key="course.name">
+            <h3>{{ course.name }}</h3>
+            <p>{{ course.desc }}</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 我的爱好 / 小项目 -->
+      <section class="section" id="hobbies">
+        <h2>我的爱好</h2>
+        <div class="grid">
+          <article class="card" v-for="hobby in hobbies" :key="hobby.name">
+            <h3>{{ hobby.name }}</h3>
+            <p>{{ hobby.desc }}</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 留言区（静态表单样式，提交后只保存在当前页面，刷新会消失） -->
+      <section class="section" id="messages">
+        <h2>留言区</h2>
+        <form class="message-form" @submit.prevent="addMessage">
+          <div class="field">
+            <label for="nickname">昵称</label>
+            <input id="nickname" v-model="form.name" type="text" maxlength="20" placeholder="怎么称呼你？" />
+          </div>
+          <div class="field">
+            <label for="content">留言内容</label>
+            <textarea id="content" v-model="form.content" maxlength="200" placeholder="说点什么吧～"></textarea>
+          </div>
+          <p class="notice" v-if="notice">{{ notice }}</p>
+          <button class="btn" type="submit">发表留言</button>
+        </form>
+
+        <div class="message-list">
+          <article class="card message-item" v-for="(msg, index) in messages" :key="msg.id || index">
+            <header>
+              <span class="name">{{ msg.name }}</span>
+              <span class="time">{{ msg.time }}</span>
+            </header>
+            <p class="content">{{ msg.content }}</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      © {{ year }} {{ profile.name }} · 用 Vue 3 与热爱制作
+    </footer>
+  </div>
+
+  <script>
+    // 使用 Vue3 的“全局构建”：直接从 window.Vue 解构出需要的方法
+    const { createApp, ref, reactive } = Vue;
+
+    createApp({
+      setup() {
+        // 个人信息：改这里就能更新页面
+        const profile = reactive({
+          name: "liwei",
+          school: "四川农业大学计科202601",
+          tagline: "一个普通人",
+          chips: ["大一新生", "C / Python", "保持好奇"],
+          intro:
+            "大家好，我是 liwei，来自四川农业大学计科202601。我就是一个普通人，喜欢把复杂的事情一步步弄明白。现在正在学习 C 语言、Python 和计算机网络基础，希望有一天能用代码把想法变成看得见的东西。"
+        });
+
+        // 课程列表
+        const courses = ref([
+          { name: "C 语言程序设计", desc: "从变量、循环到指针，打好编程基本功。" },
+          { name: "Python 程序设计", desc: "用更简洁的方式练习写程序、处理数据。" },
+          { name: "计算机网络基础", desc: "了解数据是怎么在网络里“跑”起来的。" },
+          { name: "计算机导论", desc: "认识计算机科学的地图，找到自己的方向。" },
+          { name: "高等数学", desc: "训练逻辑与抽象能力，为后续课程打底。" },
+          { name: "大学英语", desc: "看懂英文文档，打开更宽的学习资源。" }
+        ]);
+
+        // 爱好 / 小项目列表
+        const hobbies = ref([
+          { name: "写代码", desc: "喜欢把一个小想法慢慢写成能运行的程序。" },
+          { name: "阅读", desc: "读一点技术书，也读一点让人放松的故事。" },
+          { name: "运动", desc: "跑跑步、打打球，让脑袋休息一下。" },
+          { name: "折腾小项目", desc: "比如这个个人博客，就是一次新的尝试。" }
+        ]);
+
+        // 留言区
+        const form = reactive({ name: "", content: "" });
+        const notice = ref("");
+        const messages = ref([
+          { id: 1, name: "liwei", content: "欢迎来到我的个人博客！", time: "刚刚" },
+          { id: 2, name: "路过的小明", content: "页面挺好看的，加油！", time: "1 分钟前" }
+        ]);
+
+        let nextId = 3;
+        function addMessage() {
+          if (!form.name.trim() || !form.content.trim()) {
+            notice.value = "请先填写昵称和留言内容～";
+            return;
+          }
+          messages.value.unshift({
+            id: nextId++,
+            name: form.name.trim(),
+            content: form.content.trim(),
+            time: "刚刚"
+          });
+          form.name = "";
+          form.content = "";
+          notice.value = "";
+        }
+
+        const year = new Date().getFullYear();
+
+        // 把模板里用到的数据和函数暴露出去
+        return { profile, courses, hobbies, form, notice, messages, addMessage, year };
+      }
+    }).mount("#app");
+  </script>
+</body>
+</html>
